@@ -86,7 +86,12 @@ async function main() {
     res.locals.currUser = req.user;
     next();
   });
+  
 
+  // Home route
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
   
  app.use("/listings",listingRouter);
  app.use("/listings/:id/reviews",reviewRouter );
